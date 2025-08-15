@@ -108,6 +108,21 @@ xhost +local:
 docker run -v /tmp/.X11-unix:/tmp/.X11-unix cambalache
 ```
 
+### On Windows
+
+1. Install [VcXsrv](https://github.com/marchaesen/vcxsrv).
+2. Start VcXsrv.
+3. Run XLaunch, choose "Multiple windows", "Start no client", and enable "Disable access control" (for testing).
+4. Run `docker build -t cambalache .`
+5. Run `docker run --privileged -e DISPLAY=<your-ip-address>:0 cambalache` to test.
+
+Mount a folder to import/export files.
+In cmd:
+
+```cmd
+docker run --privileged -e DISPLAY=<your-ip-address>:0 -v %cd%:/home/discepolo/mountdata cambalache
+```
+
 ## MS Windows
 
 Instructions to run in MS Windows are [here](README.win.md)
