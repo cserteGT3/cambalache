@@ -5,6 +5,7 @@ RUN apt-get update && apt-get install -y \
 	gir1.2-gtk-3.0 \
 	gir1.2-gtk-4.0 \
 	gir1.2-gtksource-4 \
+	gir1.2-gtksource-5 \
 	gir1.2-handy-1 \
 	gir1.2-adw-1 \
 	gir1.2-webkit2-4.1 \
@@ -17,10 +18,12 @@ RUN apt-get update && apt-get install -y \
 	libhandy-1-dev \
 	libadwaita-1-dev \
 	gettext \
-	desktop-file-utils
+	desktop-file-utils \
+	gobject-introspection \
+	dbus-x11
 
 RUN useradd -ms /bin/bash discepolo
-ENV DISPLAY :0
+ENV DISPLAY=:0
 
 RUN mkdir -p /src/build
 
